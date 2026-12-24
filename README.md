@@ -1,2 +1,5 @@
-# codeaibc-moiz12-linguapop-language-learning-2
-LinguaPop Language Learning by Moiz Ur Rehman
+# LinguaPop Language Learning
+
+Built by **Moiz Ur Rehman** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/moiz12/linguapop-language-learning-2/

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>LinguaPop — Say it out loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9fbf0; --bg2:#fffdf4; --card:#ffffff; --ink:#12312b; --muted:#4c6b62;
+  --green:#1fbf5f; --green-d:#12994a; --yellow:#ffc91f; --coral:#ff5a47; --blue:#25a7e8; --navy:#173a7a;
+  --accent:#ff5a47; --accent-d:#d93e2c; --line:#cdeed9; --shadow:rgba(18,49,43,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1f1a;--bg2:#102820;--card:#163128;--ink:#eafff2;--muted:#a9cbbc;--line:#245040;--shadow:rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.05}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+::selection{background:var(--yellow);color:#12312b}
+
+/* dotted background */
+.dots{background-image:radial-gradient(var(--line) 2.2px,transparent 2.3px);background-size:26px 26px}
+
+/* ---------- floating pill nav ---------- */
+nav{position:sticky;top:14px;z-index:50;margin:14px auto 0;max-width:1060px;width:calc(100% - 28px);
+  background:var(--card);border:2px solid var(--line);border-radius:999px;box-shadow:0 6px 0 var(--shadow);
+  display:flex;align-items:center;gap:6px;padding:8px 10px 8px 18px}
+.logo{font-family:'Baloo 2';font-weight:800;font-size:1.45rem;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo .beak{width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:1.05rem;box-shadow:inset 0 -4px 0 var(--green-d)}
+.logo em{font-style:normal;color:var(--accent)}
+nav .links{display:flex;gap:2px}
+nav .links a{text-decoration:none;font-weight:800;font-size:.95rem;padding:10px 14px;border-radius:999px;color:var(--muted)}
+nav .links a:hover{background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:16px;
+  padding:14px 26px;font-weight:900;font-size:1.02rem;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--green-d)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-d)}
+.btn-ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--shadow)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
+nav .btn{padding:10px 20px;border-radius:999px}
+@media(max-width:760px){nav .links{display:none}}
+@media(max-width:640px){.orbit{animation:none}.chip{animation:none;font-size:.8rem;padding:5px 11px}.chip.c1{top:1%;left:2%}.chip.c2{top:1%;right:2%}.chip.c3{display:none}.chip.c4{bottom:1%;right:3%}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 20px 30px;position:relative;overflow:clip}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center}}
+.bubble-tag{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:999px;
+  padding:7px 16px;font-weight:900;font-size:.85rem;color:var(--muted);position:relative}
+.bubble-tag b{color:var(--green-d)}
+.hero h1{font-size:clamp(2.7rem,6.4vw,4.6rem);font-weight:800;margin:20px 0 6px;letter-spacing:-.01em}
+.hero h1 .say{color:var(--accent);display:inline-block;min-width:5.2ch;transition:color .3s}
+.hero h1 .pop{animation:popword .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popword{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.hero p.lede{font-size:1.18rem;font-weight:700;color:var(--muted);max-width:46ch;margin:14px 0 28px}
+@media(max-width:860px){.hero p.lede{margin-inline:auto}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:860px){.hero-cta{justify-content:center}}
+.hero-stats{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap}
+@media(max-width:860px){.hero-stats{justify-content:center}}
+.hero-stats div b{font-family:'Baloo 2';font-size:1.5rem;display:block}
+.hero-stats div span{font-size:.85rem;font-weight:800;color:var(--muted)}
+.hero-stats div:nth-child(1) b{color:var(--green-d)} .hero-stats div:nth-child(2) b{color:var(--accent)} .hero-stats div:nth-child(3) b{color:var(--blue)}
+
+/* parrot stage with orbiting chips */
+.stage{position:relative;max-width:520px;margin:0 auto;width:100%}
+.stage .blob{border-radius:46% 54% 52% 48%/48% 46% 54% 52%;overflow:hidden;border:4px solid var(--card);
+  box-shadow:0 10px 0 var(--shadow);animation:blobmorph 9s ease-in-out infinite;background:#eafbf0}
+@keyframes blobmorph{0%,100%{border-radius:46% 54% 52% 48%/48% 46% 54% 52%}50%{border-radius:54% 46% 44% 56%/52% 56% 44% 48%}}
+.stage img{width:100%;display:block;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.orbit{position:absolute;inset:7%;animation:spin 26s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:7px 15px;
+  font-weight:900;font-size:.92rem;box-shadow:0 4px 0 var(--shadow);animation:spinrev 26s linear infinite;white-space:nowrap}
+@keyframes spinrev{to{transform:rotate(-360deg)}}
+.chip.c1{top:2%;left:6%;color:var(--accent)} .chip.c2{top:10%;right:0;color:var(--blue)}
+.chip.c3{bottom:12%;left:1%;color:var(--green-d)} .chip.c4{bottom:0;right:10%;color:#c78a00}
+.streak{position:absolute;bottom:6%;left:4%;background:var(--navy);color:#fff;border-radius:18px;padding:10px 16px;
+  font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.25);animation:floaty 3.4s ease-in-out infinite;font-size:.95rem}
+.streak b{color:var(--yellow);font-family:'Baloo 2';font-size:1.15rem}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+
+/* ---------- tilted marquee ---------- */
+.marquee{width:calc(100% - 16px);margin-inline:auto;background:var(--yellow);border-radius:14px;color:#4a3500;transform:rotate(-1.6deg);margin:44px 0 10px;
+  padding:12px 0;overflow:hidden;border-block:3px solid #12312b22}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite;
+  font-family:'Baloo 2';font-weight:800;font-size:1.15rem}
+.marquee-track span{padding:0 22px;white-space:nowrap}
+.marquee-track i{font-style:normal;color:var(--accent-d)}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:74px 0 20px}
+.sec-head{max-width:640px;margin-bottom:34px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3rem);font-weight:800}
+.sec-head h2 em{font-style:normal;color:var(--accent)}
+.sec-head p{color:var(--muted);font-weight:700;font-size:1.05rem;margin-top:10px}
+.reveal.in{animation:risein .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes risein{from{transform:translateY(26px) scale(.98)}to{transform:none}}
+
+/* ---------- language picker ---------- */
+.langs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.lang{display:flex;align-items:center;gap:11px;background:var(--card);border:2px solid var(--line);border-radius:20px;
+  padding:10px 20px 10px 10px;font-weight:900;font-size:1.05rem;color:var(--ink);box-shadow:0 4px 0 var(--shadow);
+  transition:transform .15s,border-color .15s}
+.lang:hover{transform:translateY(-3px) rotate(-1deg)}
+.lang .code{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:'Baloo 2';font-size:.95rem}
+.lang small{display:block;text-align:left;color:var(--muted);font-size:.78rem;font-weight:800}
+.lang.active{border-color:var(--accent);outline:3px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.phrase{margin:30px auto 0;max-width:760px;background:var(--card);border:2px solid var(--line);border-radius:28px;
+  padding:30px 34px;box-shadow:0 8px 0 var(--shadow);position:relative;text-align:center}
+.phrase::after{content:"";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) rotate(45deg);
+  width:28px;height:28px;background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.phrase .label{font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.phrase .big{font-family:'Baloo 2';font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:800;color:var(--accent);margin:8px 0 4px;transition:color .3s}
+.phrase .pron{font-weight:900;color:var(--blue)}
+.phrase .trans{color:var(--muted);font-weight:700;margin-top:6px}
+.speak{margin-top:18px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:10px 22px;
+  font-weight:900;color:var(--ink);box-shadow:0 4px 0 var(--shadow)}
+.speak:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+
+/* ---------- winding path ---------- */
+.path-sec{background:var(--bg2);border-block:2px dashed var(--line);margin-top:70px;padding-bottom:80px}
+.xpbar{max-width:640px;margin:0 auto 8px;background:var(--card);border:2px solid var(--line);border-radius:999px;
+  padding:8px 8px 8px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 5px 0 var(--shadow);font-weight:900}
+.xpbar .track{flex:1;height:16px;background:var(--bg);border-radius:999px;overflow:hidden}
+.xpbar .fill{height:100%;width:0%;background:repeating-linear-gradient(45deg,var(--yellow) 0 12px,#ffdb4d 12px 24px);
+  border-radius:999px;transition:width .7s cubic-bezier(.2,1.4,.4,1)}
+.xpbar b{font-family:'Baloo 2';color:#c78a00;white-space:nowrap}
+.path{position:relative;max-width:820px;margin:40px auto 0}
+.path svg.wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.path svg.wire path{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;stroke-dasharray:2 16}
+.node-row{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;margin:6px 0;position:relative}
+.node{width:78px;height:78px;border-radius:50%;border:none;margin:0 auto;display:grid;place-items:center;
+  font-size:1.9rem;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.22);transition:transform .15s;position:relative;z-index:2}
+.node:hover{transform:scale(1.1) rotate(-4deg)}
+.node.done::after{content:"✓";position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;
+  background:var(--yellow);color:#4a3500;font-size:1rem;font-weight:900;display:grid;place-items:center;border:3px solid var(--bg2)}
+.node-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 22px;box-shadow:0 6px 0 var(--shadow);max-width:320px}
+.node-card h3{font-size:1.25rem}
+.node-card p{color:var(--muted);font-weight:700;font-size:.94rem;margin-top:4px}
+.node-card .xp{display:inline-block;margin-top:10px;background:var(--bg);border-radius:999px;padding:3px 12px;
+  font-size:.8rem;font-weight:900;color:#c78a00}
+.node-row.left .node-card{justify-self:end;text-align:right}
+.node-row.right .node-card{justify-self:start}
+@media(max-width:640px){
+  .node-row{grid-template-columns:76px 1fr}
+  .node-row .spacer{display:none}
+  .node-row.left .node-card,.node-row.right .node-card{justify-self:stretch;text-align:left;max-width:none}
+  .node{width:62px;height:62px;font-size:1.5rem}
+  .node-row .node-cell{order:-1}
+}
+
+/* ---------- flashcards + quiz split ---------- */
+.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+@media(max-width:880px){.play-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:30px;box-shadow:0 8px 0 var(--shadow)}
+.panel h3{font-size:1.6rem;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-weight:700;margin-bottom:22px}
+.flash{perspective:900px;height:230px;cursor:pointer}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.4,1);transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;text-align:center}
+.face.front{background:var(--accent);color:#fff;box-shadow:0 7px 0 var(--accent-d);transition:background .3s}
+.face.back{background:var(--navy);color:#fff;transform:rotateY(180deg);box-shadow:0 7px 0 rgba(0,0,0,.3)}
+.face .word{font-family:'Baloo 2';font-size:2.4rem;font-weight:800}
+.face .hint{font-weight:800;opacity:.85;font-size:.9rem}
+.face .emoji{font-size:2.6rem}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.deck-nav .count{font-weight:900;color:var(--muted)}
+.round{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--bg);
+  font-size:1.3rem;font-weight:900;color:var(--ink);box-shadow:0 4px 0 var(--shadow)}
+.round:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.quiz-q{font-family:'Baloo 2';font-size:1.45rem;font-weight:700;margin-bottom:18px}
+.quiz-q b{color:var(--accent)}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:15px 20px;
+  font-weight:900;font-size:1.02rem;color:var(--ink);box-shadow:0 4px 0 var(--shadow);transition:transform .1s}
+.opt:hover{transform:translateX(4px)}
+.opt.right{background:#d9f7e3;border-color:var(--green);color:#0c5c2e}
+.opt.wrong{background:#ffe1dc;border-color:var(--coral);color:#8f2013;animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:12px;flex-wrap:wrap}
+.score{font-weight:900;color:var(--muted)} .score b{color:#c78a00;font-family:'Baloo 2';font-size:1.2rem}
+.feedback{font-weight:900;min-height:1.4em}
+.confetti{position:fixed;pointer-events:none;z-index:99;width:10px;height:14px;border-radius:3px}
+
+/* ---------- clubs ---------- */
+.clubs{max-width:820px;margin:0 auto;display:grid;gap:14px}
+.club{display:flex;align-items:center;gap:18px;background:var(--card);border:2px solid var(--line);
+  border-radius:22px;padding:16px 22px;box-shadow:0 5px 0 var(--shadow);flex-wrap:wrap}
+.club .day{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff;
+  font-family:'Baloo 2';font-weight:800;flex-shrink:0}
+.club h3{font-size:1.2rem}
+.club p{color:var(--muted);font-weight:700;font-size:.92rem}
+.club .join{margin-left:auto;background:var(--bg);border:2px solid var(--line);border-radius:999px;
+  padding:10px 20px;font-weight:900;color:var(--ink);box-shadow:0 4px 0 var(--shadow)}
+.club .join.joined{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:560px){.club .join{margin-left:76px}}
+
+/* ---------- pricing ---------- */
+.toggle{display:flex;justify-content:center;gap:0;margin-bottom:36px}
+.toggle button{border:2px solid var(--line);background:var(--card);padding:12px 28px;font-weight:900;color:var(--muted)}
+.toggle button:first-child{border-radius:999px 0 0 999px}
+.toggle button:last-child{border-radius:0 999px 999px 0;border-left:none}
+.toggle button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+@media(max-width:880px){.plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:30px;padding:32px 28px;box-shadow:0 8px 0 var(--shadow);
+  display:flex;flex-direction:column}
+.plan.hot{background:var(--navy);color:#fff;border-color:var(--navy);transform:rotate(-1.2deg) scale(1.03)}
+@media(max-width:880px){.plan.hot{transform:none}}
+.plan .tag{align-self:flex-start;background:var(--yellow);color:#4a3500;font-weight:900;font-size:.78rem;
+  padding:4px 14px;border-radius:999px;margin-bottom:14px}
+.plan h3{font-size:1.5rem}
+.plan .price{font-family:'Baloo 2';font-size:2.7rem;font-weight:800;margin:10px 0 2px}
+.plan .price small{font-size:1rem;color:var(--muted);font-family:'Nunito';font-weight:800}
+.plan.hot .price small{color:#bcd2f5}
+.plan ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:11px;font-weight:700;color:var(--muted)}
+.plan.hot ul{color:#d7e4fa}
+.plan li::before{content:"✓ ";color:var(--green);font-weight:900}
+.plan .btn{margin-top:auto;width:100%}
+
+/* ---------- faq + cta ---------- */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:14px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:6px 24px;box-shadow:0 5px 0 var(--shadow)}
+summary{font-family:'Baloo 2';font-weight:700;font-size:1.12rem;padding:14px 0;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--accent);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-weight:700;padding:0 0 18px}
+.cta{margin:80px 0 0;background:var(--green);border-radius:40px;padding:56px 30px;text-align:center;color:#fff;
+  position:relative;overflow:hidden;box-shadow:0 10px 0 var(--green-d)}
+.cta h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
+.cta p{font-weight:800;opacity:.92;margin:12px auto 28px;max-width:52ch}
+.cta .btn{background:#fff;color:var(--green-d);box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.cta .float-word{position:absolute;font-family:'Baloo 2';font-weight:800;opacity:.22;font-size:1.6rem;animation:floaty 5s ease-in-out infinite}
+footer{padding:44px 0 54px;text-align:center;color:var(--muted);font-weight:800}
+footer .logo{justify-content:center;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="dots">
+
+<nav>
+  <a class="logo" href="#"><span class="beak">🦜</span>Lingua<em>Pop</em></a>
+  <div class="links">
+    <a href="#languages">Languages</a><a href="#path">Your path</a><a href="#play">Play</a>
+    <a href="#clubs">Clubs</a><a href="#pricing">Pricing</a>
+  </div>
+  <a class="btn btn-green" href="#pricing">Start free</a>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="bubble-tag">★ <b>5 minutes a day</b> is all it takes</span>
+      <h1><span class="say" id="sayWord">¡Hola!</span><br>Now say it<br>out loud.</h1>
+      <p class="lede">LinguaPop turns a new language into a game you actually finish — bite-size lessons, a parrot who never judges your accent, and real conversations from week one.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#languages">Pick your language →</a>
+        <a class="btn btn-ghost" href="#play">Try a mini lesson</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>32</b><span>languages</span></div>
+        <div><b>4.9★</b><span>learner rating</span></div>
+        <div><b>12 min</b><span>avg. daily practice</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="blob"><img src="assets/img1.jpg" alt="Paco the parrot mascot waving, surrounded by colourful speech bubbles"></div>
+      <div class="orbit" aria-hidden="true">
+        <span class="chip c1">¡Hola!</span><span class="chip c2">Bonjour</span>
+        <span class="chip c3">Ciao</span><span class="chip c4">こんにちは</span>
+      </div>
+      <div class="streak">🔥 <b>7-day</b> streak — keep it up!</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<section id="languages" class="wrap">
+  <div class="sec-head center reveal">
+    <h2>Which language is <em>calling you?</em></h2>
+    <p>Tap one — the whole page, the flashcards and the quiz switch with you. That's how fast LinguaPop adapts.</p>
+  </div>
+  <div class="langs reveal" id="langs"></div>
+  <div class="phrase reveal">
+    <div class="label">Phrase of the day</div>
+    <div class="big" id="phraseBig"></div>
+    <div class="pron" id="phrasePron"></div>
+    <div class="trans" id="phraseTrans"></div>
+    <button class="speak" id="speakBtn">🔊 Hear it spoken</button>
+  </div>
+</section>
+
+<section id="path" class="path-sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>Follow the <em>winding path</em></h2>
+      <p>Every bubble is one short lesson. Tap a bubble to complete it and watch your XP bar fill — go on, finish the trail.</p>
+    </div>
+    <div class="xpbar reveal"><span>⭐ XP</span><div class="track"><div class="fill" id="xpFill"></div></div><b id="xpText">0 / 120 XP</b></div>
+    <div class="path" id="pathBox">
+      <svg class="wire" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50,2 C85,14 15,26 50,38 C85,50 15,62 50,74 C80,84 30,92 50,99" vector-effect="non-scaling-stroke"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="wrap">
+  <div class="sec-head center reveal">
+    <h2>Learn by <em>playing</em></h2>
+    <p>Flip a flashcard, then prove it in the quiz. Both follow the language you picked above.</p>
+  </div>
+  <div class="play-grid">
+    <div class="panel reveal">
+      <h3>🃏 Flashcards</h3>
+      <p class="sub">Tap the card to flip it over.</p>
+      <div class="flash" id="flash" role="button" tabindex="0" aria-label="Flashcard, tap to flip">
+        <div class="flash-inner">
+          <div class="face front"><div class="emoji" id="fEmoji"></div><div class="word" id="fWord"></div><div class="hint" id="fPron"></div></div>
+          <div class="face back"><div class="word" id="fBack"></div><div class="hint" id="fExample"></div></div>
+        </div>
+      </div>
+      <div class="deck-nav">
+        <button class="round" id="prevCard" aria-label="Previous card">←</button>
+        <span class="count" id="cardCount"></span>
+        <button class="round" id="nextCard" aria-label="Next card">→</button>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <h3>🎯 Quick quiz</h3>
+      <p class="sub">Three questions. Zero pressure. Confetti if you nail it.</p>
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="opts" id="quizOpts"></div>
+      <div class="quiz-foot">
+        <span class="score">Score <b id="quizScore">0</b> / 3</span>
+        <span class="feedback" id="quizFeed"></span>
+        <button class="btn btn-ghost" id="quizNext" style="padding:10px 20px">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clubs" class="wrap">
+  <div class="sec-head center reveal">
+    <h2>Talk to <em>real humans</em></h2>
+    <p>Weekly conversation clubs with native hosts. Cameras optional, courage encouraged.</p>
+  </div>
+  <div class="clubs" id="clubsBox"></div>
+</section>
+
+<section id="pricing" class="wrap">
+  <div class="sec-head center reveal">
+    <h2>Simple, <em>friendly</em> pricing</h2>
+    <p>Start free forever. Upgrade when the streak gets serious.</p>
+  </div>
+  <div class="toggle reveal" role="group" aria-label="Billing period">
+    <button id="billMonthly" class="on">Monthly</button>
+    <button id="billYearly">Yearly · save 40%</button>
+  </div>
+  <div class="plans">
+    <div class="plan reveal">
+      <h3>Chick</h3>
+      <div class="price">$0<small> / forever</small></div>
+      <ul><li>1 language, full path</li><li>Daily flashcards &amp; quiz</li><li>Streaks and XP</li></ul>
+      <a class="btn btn-ghost" href="#languages">Start free</a>
+    </div>
+    <div class="plan hot reveal">
+      <span class="tag">MOST POPULAR</span>
+      <h3>Parrot Pro</h3>
+      <div class="price">$<span data-monthly="9" data-yearly="5.40">9</span><small> / month</small></div>
+      <ul><li>All 32 languages</li><li>Unlimited hearts, no ads</li><li>Conversation clubs included</li><li>Speaking coach with feedback</li></ul>
+      <a class="btn btn-accent" href="#faq">Go Pro</a>
+    </div>
+    <div class="plan reveal">
+      <h3>Flock</h3>
+      <div class="price">$<span data-monthly="16" data-yearly="9.60">16</span><small> / month</small></div>
+      <ul><li>Everything in Pro</li><li>Up to 6 family seats</li><li>Shared streak challenges</li></ul>
+      <a class="btn btn-ghost" href="#faq">Bring the flock</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="sec-head center reveal"><h2>Questions? <em>Paco answers.</em></h2></div>
+  <div class="faq">
+    <details class="reveal"><summary>I'm a total beginner. Where do I start?</summary>
+      <p>Right at the first bubble on the path. LinguaPop checks your level with a 2-minute placement game, then builds your trail from exactly where you are — no alphabet drills unless you need them.</p></details>
+    <details class="reveal"><summary>How much time do I need each day?</summary>
+      <p>Five focused minutes beats one guilty hour on Sunday. Most learners set a 10-minute daily goal; the streak flame does the nagging for us.</p></details>
+    <details class="reveal"><summary>Will I actually learn to speak?</summary>
+      <p>Yes — speaking starts in lesson one, not month six. You record short answers, Paco scores your pronunciation, and weekly clubs put you in real conversations with native hosts.</p></details>
+    <details class="reveal"><summary>Can I switch languages later?</summary>
+      <p>Any time, and your progress in each language is saved separately. Pro members keep every path open at once — try it with the picker at the top of this page.</p></details>
+  </div>
+
+  <div class="cta reveal">
+    <span class="float-word" style="top:16%;left:6%">¡Vamos!</span>
+    <span class="float-word" style="bottom:18%;right:7%;animation-delay:1.2s">Allons-y!</span>
+    <span class="float-word" style="top:20%;right:14%;animation-delay:2s">行こう!</span>
+    <h2>Your first word is<br>waiting for you.</h2>
+    <p>Join free, pick a language, and say something new out loud in the next five minutes.</p>
+    <a class="btn" href="#languages">Start learning free →</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <a class="logo" href="#"><span class="beak">🦜</span>Lingua<em>Pop</em></a>
+  Say it out loud — in 32 languages.
+</footer>
+
+<script>
+var LANGS = {
+  es:{name:"Spanish",code:"ES",color:"#ff5a47",dark:"#d93e2c",learners:"48M learners",hello:"¡Hola!",voice:"es-ES",
+    phrase:"¿Dónde está la playa?",pron:"DON-deh es-TAH lah PLAH-yah",trans:"“Where is the beach?” — your first holiday sentence, sorted.",
+    cards:[["🍎","la manzana","lah man-SAH-nah","the apple","Como una manzana. — I eat an apple."],
+           ["🐶","el perro","el PEH-rroh","the dog","El perro es feliz. — The dog is happy."],
+           ["☕","el café","el kah-FEH","the coffee","Quiero un café. — I want a coffee."],
+           ["🏠","la casa","lah KAH-sah","the house","Mi casa es tu casa. — My house is your house."]],
+    quiz:[["How do you say “thank you”?",["Gracias","Por favor","De nada"],0],
+          ["“La manzana” means…",["the banana","the apple","the orange"],1],
+          ["Which one is a greeting?",["Adiós","Buenas noches","¡Hola!"],2]]},
+  fr:{name:"French",code:"FR",color:"#25a7e8",dark:"#1783ba",learners:"31M learners",hello:"Bonjour!",voice:"fr-FR",
+    phrase:"Je voudrais un croissant.",pron:"zhuh voo-DREH uh krwah-SAHN",trans:"“I would like a croissant.” — arguably the most useful French sentence ever.",
+    cards:[["🥐","le croissant","luh krwah-SAHN","the croissant","Un croissant, merci ! — A croissant, thanks!"],
+           ["🐱","le chat","luh shah","the cat","Le chat dort. — The cat is sleeping."],
+           ["🌙","la lune","lah loon","the moon","La lune est belle. — The moon is beautiful."],
+           ["🚲","le vélo","luh veh-LOH","the bicycle","Je vais en vélo. — I go by bike."]],
+    quiz:[["How do you say “thank you”?",["S'il vous plaît","Merci","Bonsoir"],1],
+          ["“Le chat” means…",["the dog","the cat","the horse"],1],
+          ["Which one means “goodbye”?",["Bonjour","Au revoir","Enchanté"],1]]},
+  de:{name:"German",code:"DE",color:"#e8a013",dark:"#bd7f08",learners:"19M learners",hello:"Hallo!",voice:"de-DE",
+    phrase:"Wo ist der Bahnhof?",pron:"voh ist dair BAHN-hohf",trans:"“Where is the train station?” — every great German trip starts here.",
+    cards:[["🍞","das Brot","dahs broht","the bread","Das Brot ist frisch. — The bread is fresh."],
+           ["🐻","der Bär","dair bair","the bear","Der Bär schläft. — The bear is sleeping."],
+           ["🌲","der Wald","dair vahlt","the forest","Der Wald ist grün. — The forest is green."],
+           ["🚂","der Zug","dair tsook","the train","Der Zug ist schnell. — The train is fast."]],
+    quiz:[["How do you say “thank you”?",["Bitte","Danke","Entschuldigung"],1],
+          ["“Der Zug” means…",["the train","the plane","the boat"],0],
+          ["Which one is “good morning”?",["Gute Nacht","Guten Morgen","Auf Wiedersehen"],1]]},
+  ja:{name:"Japanese",code:"JP",color:"#e84a8a",dark:"#c22f6d",learners:"22M learners",hello:"こんにちは!",voice:"ja-JP",
+    phrase:"すしをください。",pron:"sushi wo kudasai",trans:"“Sushi, please.” — say it with a smile and watch magic happen.",
+    cards:[["🐟","さかな","sakana","fish","さかなを たべます。— I eat fish."],
+           ["🌸","さくら","sakura","cherry blossom","さくらが きれいです。— The cherry blossoms are pretty."],
+           ["🐱","ねこ","neko","cat","ねこが すきです。— I like cats."],
+           ["🚅","でんしゃ","densha","train","でんしゃで いきます。— I go by train."]],
+    quiz:[["How do you say “thank you”?",["すみません","ありがとう","おはよう"],1],
+          ["“ねこ” (neko) means…",["dog","bird","cat"],2],
+          ["Which one is “hello”?",["こんにちは","さようなら","いただきます"],0]]},
+  ar:{name:"Arabic",code:"AR",color:"#7b4ae8",dark:"#5f33c2",learners:"15M learners",hello:"مرحبا!",voice:"ar-SA",
+    phrase:"أين السوق؟",pron:"ayna as-sooq?",trans:"“Where is the market?” — the adventure starts at the souk.",
+    cards:[["☀️","شمس","shams","sun","الشمس مشرقة. — The sun is shining."],
+           ["🐪","جمل","jamal","camel","الجمل صبور. — The camel is patient."],
+           ["📖","كتاب","kitaab","book","أقرأ كتابا. — I read a book."],
+           ["🍵","شاي","shaay","tea","أحب الشاي. — I love tea."]],
+    quiz:[["How do you say “thank you”?",["من فضلك","شكرا","صباح الخير"],1],
+          ["“كتاب” (kitaab) means…",["book","door","water"],0],
+          ["Which one is “hello”?",["مع السلامة","مرحبا","ليلة سعيدة"],1]]}
+};
+var current = "es", cardIdx = 0, quizIdx = 0, score = 0, answered = false;
+var $ = function(id){ return document.getElementById(id); };
+
+/* marquee */
+(function(){
+  var words = ["¡Hola!","Bonjour","Ciao","Hallo","こんにちは","مرحبا","Olá","안녕하세요","Merhaba","Hej","Γειά σου","Xin chào"];
+  var half = words.map(function(w){ return "<span>"+w+" <i>✦</i></span>"; }).join("");
+  $("marquee").innerHTML = half + half;
+})();
+
+/* rotating hero greeting */
+(function(){
+  var hellos = Object.keys(LANGS).map(function(k){ return LANGS[k].hello; });
+  var i = 0, el = $("sayWord");
+  setInterval(function(){
+    i = (i+1) % hellos.length;
+    el.textContent = hellos[i];
+    el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  }, 2600);
+})();
+
+/* language picker */
+Object.keys(LANGS).forEach(function(key){
+  var L = LANGS[key], b = document.createElement("button");
+  b.className = "lang" + (key===current ? " active" : "");
+  b.innerHTML = '<span class="code" style="background:'+L.color+'">'+L.code+'</span><span>'+L.name+'<small>'+L.learners+'</small></span>';
+  b.onclick = function(){ setLang(key); };
+  b.dataset.key = key;
+  $("langs").appendChild(b);
+});
+
+function setLang(key){
+  current = key; cardIdx = 0; quizIdx = 0; score = 0;
+  var L = LANGS[key], root = document.documentElement.style;
+  root.setProperty("--accent", L.color); root.setProperty("--accent-d", L.dark);
+  document.querySelectorAll(".lang").forEach(function(b){ b.classList.toggle("active", b.dataset.key===key); });
+  $("sayWord").textContent = L.hello;
+  $("phraseBig").textContent = L.phrase;
+  $("phrasePron").textContent = "/ " + L.pron + " /";
+  $("phraseTrans").textContent = L.trans;
+  renderCard(); renderQuiz();
+}
+$("speakBtn").onclick = function(){
+  try{
+    var u = new SpeechSynthesisUtterance(LANGS[current].phrase);
+    u.lang = LANGS[current].voice; u.rate = 0.85;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+};
+
+/* winding path */
+var LESSONS = [
+  ["👋","Say hello","Greetings that open every door.",15,"#1fbf5f"],
+  ["🍽️","Order food","Menus, markets and second helpings.",20,"#ff5a47"],
+  ["🧭","Find your way","Directions without the panic.",20,"#25a7e8"],
+  ["🛍️","Shop & haggle","Numbers, prices and polite bargaining.",25,"#e8a013"],
+  ["💬","Small talk","Weather, weekends and making friends.",20,"#e84a8a"],
+  ["🏆","Story time","Tell your first full story, start to finish.",20,"#7b4ae8"]
+];
+var xp = 0, XP_MAX = 120;
+LESSONS.forEach(function(les, i){
+  var row = document.createElement("div");
+  row.className = "node-row reveal " + (i%2 ? "right" : "left");
+  var card = '<div class="node-card"><h3>'+les[1]+'</h3><p>'+les[2]+'</p><span class="xp">+'+les[3]+' XP</span></div>';
+  var node = '<div class="node-cell"><button class="node" style="background:'+les[4]+'" aria-label="Complete lesson: '+les[1]+'">'+les[0]+'</button></div>';
+  row.innerHTML = i%2 ? '<div class="spacer"></div>'+node+card : card+node+'<div class="spacer"></div>';
+  var btn = row.querySelector(".node");
+  btn.onclick = function(){
+    if(btn.classList.contains("done")) return;
+    btn.classList.add("done"); xp += les[3];
+    $("xpFill").style.width = Math.min(100, xp/XP_MAX*100) + "%";
+    $("xpText").textContent = xp + " / " + XP_MAX + " XP" + (xp>=XP_MAX ? " — trail complete! 🎉" : "");
+    burst(btn);
+  };
+  $("pathBox").appendChild(row);
+});
+
+/* flashcards */
+function renderCard(){
+  var c = LANGS[current].cards[cardIdx];
+  $("flash").classList.remove("flipped");
+  $("fEmoji").textContent = c[0]; $("fWord").textContent = c[1]; $("fPron").textContent = "/ " + c[2] + " / · tap to flip";
+  $("fBack").textContent = c[3]; $("fExample").textContent = c[4];
+  $("cardCount").textContent = (cardIdx+1) + " / " + LANGS[current].cards.length;
+}
+$("flash").onclick = function(){ this.classList.toggle("flipped"); };
+$("flash").onkeydown = function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); this.classList.toggle("flipped"); } };
+$("nextCard").onclick = function(){ cardIdx = (cardIdx+1) % LANGS[current].cards.length; renderCard(); };
+$("prevCard").onclick = function(){ cardIdx = (cardIdx-1+LANGS[current].cards.length) % LANGS[current].cards.length; renderCard(); };
+
+/* quiz */
+function renderQuiz(){
+  answered = false;
+  var q = LANGS[current].quiz[quizIdx];
+  $("quizQ").innerHTML = "Q" + (quizIdx+1) + ". " + q[0];
+  $("quizScore").textContent = score;
+  $("quizFeed").textContent = "";
+  $("quizNext").textContent = quizIdx === 2 ? "Play again ↺" : "Next →";
+  var box = $("quizOpts"); box.innerHTML = "";
+  q[1].forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt"; b.textContent = opt;
+    b.onclick = function(){
+      if(answered) return; answered = true;
+      if(i === q[2]){
+        b.classList.add("right"); score++;
+        $("quizFeed").textContent = "🎉 ¡Exacto! Well done.";
+        $("quizFeed").style.color = "var(--green-d)"; burst(b);
+      }else{
+        b.classList.add("wrong");
+        box.children[q[2]].classList.add("right");
+        $("quizFeed").textContent = "Not quite — the green one is right.";
+        $("quizFeed").style.color = "var(--coral)";
+      }
+      $("quizScore").textContent = score;
+    };
+    box.appendChild(b);
+  });
+}
+$("quizNext").onclick = function(){
+  if(quizIdx === 2){ quizIdx = 0; score = 0; } else { quizIdx++; }
+  renderQuiz();
+};
+
+/* confetti burst */
+function burst(el){
+  var r = el.getBoundingClientRect(), colors = ["#1fbf5f","#ffc91f","#ff5a47","#25a7e8","#e84a8a"];
+  for(var i=0;i<22;i++){
+    var p = document.createElement("div"); p.className = "confetti";
+    p.style.background = colors[i % colors.length];
+    p.style.left = (r.left + r.width/2) + "px"; p.style.top = (r.top + r.height/2) + "px";
+    document.body.appendChild(p);
+    var ang = Math.random()*Math.PI*2, dist = 70 + Math.random()*130;
+    p.animate([
+      {transform:"translate(0,0) rotate(0deg)",opacity:1},
+      {transform:"translate("+Math.cos(ang)*dist+"px,"+(Math.sin(ang)*dist+120)+"px) rotate("+(Math.random()*540-270)+"deg)",opacity:0}
+    ],{duration:850+Math.random()*450,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish = (function(node){ return function(){ node.remove(); }; })(p);
+  }
+}
+
+/* clubs */
+var CLUBS = [
+  ["MON","#ff5a47","Spanish Sobremesa","Chat over imaginary coffee · 6:00 PM · Beginners welcome"],
+  ["WED","#25a7e8","French Café Club","Order, gossip, repeat · 7:30 PM · Intermediate"],
+  ["FRI","#e84a8a","Japanese Anime Night","Discuss this week's episode · 8:00 PM · All levels"],
+  ["SUN","#1fbf5f","Polyglot Brunch","Every language at one table · 11:00 AM · Bring a friend"]
+];
+CLUBS.forEach(function(c){
+  var d = document.createElement("div"); d.className = "club reveal";
+  d.innerHTML = '<div class="day" style="background:'+c[1]+'">'+c[0]+'</div><div><h3>'+c[2]+'</h3><p>'+c[3]+'</p></div>';
+  var b = document.createElement("button"); b.className = "join"; b.textContent = "Join club";
+  b.onclick = function(){
+    var on = b.classList.toggle("joined");
+    b.textContent = on ? "✓ You're in!" : "Join club";
+    if(on) burst(b);
+  };
+  d.appendChild(b); $("clubsBox").appendChild(d);
+});
+
+/* pricing toggle */
+function setBilling(yearly){
+  $("billMonthly").classList.toggle("on", !yearly);
+  $("billYearly").classList.toggle("on", yearly);
+  document.querySelectorAll("[data-monthly]").forEach(function(el){
+    el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
+  });
+}
+$("billMonthly").onclick = function(){ setBilling(false); };
+$("billYearly").onclick = function(){ setBilling(true); };
+
+/* scroll reveal */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+setLang("es");
+</script>
+</body>
+</html>
